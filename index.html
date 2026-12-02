@@ -12,8 +12,8 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Spending">
-<link rel="stylesheet" href="sn.min.css?v=1.6.1">
-<link rel="stylesheet" href="style.css?v=1.6.1">
+<link rel="stylesheet" href="sn.min.css?v=1.6.2">
+<link rel="stylesheet" href="style.css?v=1.6.2">
 </head>
 <body>
 <div id="app">
@@ -93,6 +93,7 @@
     <div class="sheethead"><b>Settings</b><button type="button" class="icon" data-close aria-label="Close">&times;</button></div>
     <label>Monthly total target <input id="sTotal" inputmode="decimal" placeholder="None"></label>
     <label class="check"><input type="checkbox" id="sRemember"> Keep the last category selected after adding an entry</label>
+    <label class="check"><input type="checkbox" id="sReopen"> Open the keyboard again after adding an entry (phones and tablets)</label>
     <div class="label">Categories</div>
     <div class="hint">Spending categories count toward "Non-recurring". Recurring ones (bills, rent) don't. Growth is money spent on, or earned from, building yourself up; it's shown on its own and added back in "Non-recurring + growth". Leave a target blank for no budget bar. The small box on the right is a short code, only used to match categories when importing a spreadsheet or CSV.</div>
     <div id="sCodes"></div>
@@ -153,9 +154,9 @@
 
 <!-- sn-api.js is a UMD bundle: give it a CommonJS slot so it exports the API object cleanly. -->
 <script>var module = { exports: {} }, exports = module.exports;</script>
-<script src="sn-api.js?v=1.6.1"></script>
+<script src="sn-api.js?v=1.6.2"></script>
 <script>window.snApi = module.exports; module = undefined; exports = undefined;</script>
-<script src="core.js?v=1.6.1"></script>
-<script src="app.js?v=1.6.1"></script>
+<script src="core.js?v=1.6.2"></script>
+<script src="app.js?v=1.6.2"></script>
 </body>
 </html>

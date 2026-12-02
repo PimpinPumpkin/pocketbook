@@ -1,9 +1,9 @@
 /* Offline support for the standalone app. Not used inside Standard Notes.
  * Serves from cache first so it opens instantly and offline, and refreshes the cache in the
  * background, so a new release shows up on the next open. Bump VERSION with each release. */
-var VERSION = "spending-1.6.1";
-var FILES = ["./", "index.html", "style.css?v=1.6.1", "sn.min.css?v=1.6.1", "core.js?v=1.6.1", "app.js?v=1.6.1",
-  "sn-api.js?v=1.6.1", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"];
+var VERSION = "spending-1.6.2";
+var FILES = ["./", "index.html", "style.css?v=1.6.2", "sn.min.css?v=1.6.2", "core.js?v=1.6.2", "app.js?v=1.6.2",
+  "sn-api.js?v=1.6.2", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

@@ -25,6 +25,7 @@ The same files run two ways:
 
 - **Quick add**: amount, description, charge code. Every entry starts dated today; tap **Today** to pick another
   day for the next one (it goes back to today afterwards).
+- **Keyboard stays down after adding** on phones, so you can see the new entry and totals. Turn on "Open the keyboard again" in ⚙ if you add several in a row.
 - **No code memory**: the code starts empty each time, so autofill or a tap picks it (tap a chip again to unselect).
   If you'd rather keep the last code selected, turn that on in ⚙.
 - **Autosuggest**: start typing and it offers matches with their code ("groc" → Groceries · `F`, "ga" → Gas · `G`).

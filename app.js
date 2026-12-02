@@ -4,7 +4,7 @@
  */
 (function () {
   "use strict";
-  var VERSION = "1.6.1";
+  var VERSION = "1.6.2";
   var Core = window.SpendCore;
   var APP = "sn-spending";
 
@@ -565,8 +565,12 @@
     sel.code = sel.fallback;
     view.month = monthOf(date);
     save(); renderAll();
-    $("amt").focus();
+    // On a phone, leave the keyboard down so the new entry and totals are visible (unless asked otherwise in settings).
+    // With a real keyboard there's nothing to hide, so go straight back to the amount box.
+    if (isTouch() && !data.prefs.reopenKeyboard) { if (document.activeElement) document.activeElement.blur(); }
+    else $("amt").focus();
   }
+  function isTouch() { try { return matchMedia("(pointer: coarse)").matches; } catch (e) { return false; } }
   /* ---------------- undo ---------------- */
   function remember(label, whole) {
     undoState = whole ? { whole: JSON.stringify(data), label: label }
@@ -626,6 +630,7 @@
     renderCodeRows();
     renderWords();
     $("sRemember").checked = !!data.prefs.rememberCode;
+    $("sReopen").checked = !!data.prefs.reopenKeyboard;
     $("sPreset").hidden = true; $("sPreset").value = "";
     $("sRestore").hidden = !data.original;
     $("sRestore").textContent = "Put the original spreadsheet back";
@@ -823,6 +828,7 @@
       if (!data.prefs.rememberCode) sel.fallback = null;
       save();
     });
+    $("sReopen").addEventListener("change", function () { data.prefs.reopenKeyboard = $("sReopen").checked; save(); });
     // Tapping "Today" opens the date picker. showPicker() where supported; otherwise the
     // transparent date input over the chip takes the tap itself.
     if (HTMLInputElement.prototype.showPicker) $("dateChip").classList.add("picker");
