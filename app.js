@@ -4,7 +4,7 @@
  */
 (function () {
   "use strict";
-  var VERSION = "1.6.0";
+  var VERSION = "1.6.1";
   var Core = window.SpendCore;
   var APP = "sn-spending";
 

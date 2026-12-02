@@ -8,6 +8,21 @@ The same files run two ways:
   optionally install it to your home screen. It works offline, and your data stays in that browser on that device:
   there is no server, account, tracking or outside request.
 
+<p>
+  <img src="docs/screenshots/phone-add.png" width="270" alt="Adding an entry on a phone: typing 'groc' suggests Groceries">
+  &nbsp;
+  <img src="docs/screenshots/phone-stats-dark.png" width="270" alt="Monthly totals per category in dark mode">
+</p>
+
+![On a wider screen the totals sit beside the list](docs/screenshots/desktop.png)
+
+<details><summary>Dark mode on a wider screen</summary>
+
+![Dark mode on a wider screen](docs/screenshots/desktop-dark.png)
+</details>
+
+<sub>Screenshots use made-up sample data (`dev/screenshot-sample.json`); `node dev/screenshots.mjs` regenerates them.</sub>
+
 - **Quick add**: amount, description, charge code. Every entry starts dated today; tap **Today** to pick another
   day for the next one (it goes back to today afterwards).
 - **No code memory**: the code starts empty each time, so autofill or a tap picks it (tap a chip again to unselect).

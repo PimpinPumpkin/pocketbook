@@ -65,13 +65,13 @@ input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 .bar > i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 3px; transition: width .25s; }
 .bar > i.over { background: var(--danger); }
 .cats > .label { grid-column: 1 / -1; }
-.cats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin-top: 12px; }
-.cat { border: 0; padding: 0; text-align: left; border-radius: 0; }
+.cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin-top: 12px; }
+.cat { min-width: 0; border: 0; padding: 0; text-align: left; border-radius: 0; }
 .cat .top2 { display: flex; justify-content: space-between; gap: 6px; font-size: 13px; }
 .cat .bar > i { background: var(--c); }
 .cat .bar > i.over { background: repeating-linear-gradient(45deg, var(--danger) 0 6px, color-mix(in srgb, var(--danger) 70%, var(--bg)) 6px 12px); }
 .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-right: 6px; vertical-align: 1px; }
-.cat .name { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cat .name { min-width: 0; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cat .amt { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cat.sel .name { color: color-mix(in srgb, var(--c) 72%, var(--fg)); font-weight: 600; }
 .cat .over-t { color: var(--danger); }
