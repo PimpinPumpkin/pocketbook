@@ -1,0 +1,7 @@
+:root {
+  --sn-stylekit-background-color: #0f1011; --sn-stylekit-editor-background-color: #0f1011;
+  --sn-stylekit-foreground-color: #dededf; --sn-stylekit-editor-foreground-color: #dededf;
+  --sn-stylekit-contrast-background-color: #1b1c1d; --sn-stylekit-border-color: #2e2f31;
+  --sn-stylekit-neutral-color: #8b8b8c; --sn-stylekit-info-color: #2b6fcf; --sn-stylekit-info-contrast-color: #fff;
+  --sn-stylekit-success-color: #2b9612; --sn-stylekit-danger-color: #f80324; --sn-stylekit-warning-color: #f6a200;
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Spending</title>
+<meta name="description" content="A quick, private monthly spending tracker.">
+<meta name="theme-color" content="#18181b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spending">
+<link rel="stylesheet" href="sn.min.css?v=1.6.0">
+<link rel="stylesheet" href="style.css?v=1.6.0">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <button class="icon" id="prev" aria-label="Previous month">&#8249;</button>
+    <button class="month" id="monthLabel" aria-label="Pick month"></button>
+    <button class="icon" id="next" aria-label="Next month">&#8250;</button>
+    <button class="icon gear" id="searchBtn" aria-label="Search all months"><svg class="searchicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+    <button class="icon gear" id="help" aria-label="Show me around">?</button>
+    <button class="icon gear" id="gear" aria-label="Settings">&#9881;</button>
+  </header>
+
+  <main class="layout" id="layout">
+    <form class="add" id="addForm" autocomplete="off">
+      <div class="addrow">
+        <button type="button" class="sign" id="sign" aria-label="Toggle expense or income">$</button>
+        <input id="amt" inputmode="decimal" enterkeyhint="next" placeholder="0" aria-label="Amount">
+        <input id="desc" enterkeyhint="done" placeholder="What was it?" aria-label="Description" autocapitalize="words" spellcheck="false">
+        <button type="submit" class="go" aria-label="Add entry">+</button>
+      </div>
+      <div class="sugg" id="sugg" hidden></div>
+      <div class="calc" id="amtCalc" hidden></div>
+      <div class="addhint" id="addHint" hidden></div>
+      <div class="addrow2">
+        <button type="button" class="datechip" id="dateChip" aria-label="Change date"><span id="dateText">Today</span><input type="date" id="date" tabindex="-1" aria-hidden="true"></button>
+        <div class="codes" id="codes"></div>
+      </div>
+    </form>
+
+    <button class="mini" id="mini" aria-expanded="false" aria-controls="summary">
+      <span id="miniText"></span><span class="minibar"><i id="miniBar"></i></span><span class="caret" aria-hidden="true">&#9662;</span>
+    </button>
+
+    <section class="card stats" id="summary">
+      <div class="grand">
+        <div>
+          <div class="label" id="grandLabel">Spent</div>
+          <div class="big" id="grand">$0</div>
+        </div>
+        <div class="right label" id="grandLeft"></div>
+      </div>
+      <div class="bar"><i id="grandBar"></i></div>
+      <div class="vs" id="grandVs"></div>
+      <div class="cats" id="cats"></div>
+      <div class="extras" id="extras"></div>
+    </section>
+
+    <div class="listwrap">
+      <div class="searchbar" id="searchBar" hidden>
+        <input id="q" type="search" placeholder="Search every month" aria-label="Search entries" enterkeyhint="search">
+        <button type="button" id="qClose">Done</button>
+      </div>
+      <div class="filter" id="filter" hidden></div>
+      <div id="banner"></div>
+      <ul class="list" id="list"></ul>
+    </div>
+  </main>
+  <datalist id="descs"></datalist>
+</div>
+
+<div class="sheet" id="editSheet" hidden>
+  <form class="sheetbox" id="editForm">
+    <div class="sheethead"><b>Edit entry</b><button type="button" class="icon" data-close aria-label="Close">&times;</button></div>
+    <label>Amount <input id="eAmt" inputmode="decimal"></label>
+    <label>Description <input id="eDesc" list="descs"></label>
+    <label>Date <input id="eDate" type="date"></label>
+    <div class="codes" id="eCodes"></div>
+    <div class="sheetbtns">
+      <button type="button" class="danger" id="eDel">Delete</button>
+      <button type="submit" class="primary">Save</button>
+    </div>
+  </form>
+</div>
+
+<div class="sheet" id="setSheet" hidden>
+  <div class="sheetbox tall">
+    <div class="sheethead"><b>Settings</b><button type="button" class="icon" data-close aria-label="Close">&times;</button></div>
+    <label>Monthly total target <input id="sTotal" inputmode="decimal" placeholder="None"></label>
+    <label class="check"><input type="checkbox" id="sRemember"> Keep the last category selected after adding an entry</label>
+    <div class="label">Categories</div>
+    <div class="hint">Spending categories count toward "Non-recurring". Recurring ones (bills, rent) don't. Growth is money spent on, or earned from, building yourself up; it's shown on its own and added back in "Non-recurring + growth". Leave a target blank for no budget bar. The small box on the right is a short code, only used to match categories when importing a spreadsheet or CSV.</div>
+    <div id="sCodes"></div>
+    <button type="button" id="sAdd">Add category</button>
+    <div class="label">Autofill words</div>
+    <div class="hint">Words suggested as you type, on top of everything you've entered before.</div>
+    <div class="wordadd">
+      <input id="wNew" placeholder="Word, like Netflix" aria-label="New autofill word" autocapitalize="words">
+      <select id="wNewCat" aria-label="Category for new word"></select>
+      <button type="button" id="wAdd" aria-label="Add word">Add</button>
+    </div>
+    <div class="words" id="sWords"></div>
+    <div class="label">Categories and autofill preset</div>
+    <div class="hint">A preset is your categories, targets, colors and autofill words, with no entries. Export it to keep a private copy or move it to another note; import one to set up a new note in one step.</div>
+    <div class="btnrow2">
+      <button type="button" id="pExport">Export preset</button>
+      <button type="button" id="pImport">Import preset</button>
+    </div>
+    <textarea id="sPreset" rows="4" spellcheck="false" placeholder="Paste a preset here, then tap Import preset" hidden></textarea>
+    <div class="label">Start each month fresh</div>
+    <div class="hint">You don't need this if you keep every month in one note; each month already starts empty. It's for when you duplicate last month's note: open the copy and tap this. Entries from before this month leave the copy, but last month comes along as read-only reference, so comparisons, bills and suggestions keep working. Do it in the copy, not the original. Undo is available for a few seconds.</div>
+    <button type="button" id="sFresh">Start fresh</button>
+    <div class="hint" id="sFreshHint"></div>
+    <div class="label">Data</div>
+    <div class="hint" id="sWhere" hidden></div>
+    <div class="btncol">
+      <button type="button" id="sImport">Import a file (spreadsheet backup, CSV or preset)</button>
+      <button type="button" id="sBackup">Download backup</button>
+      <button type="button" id="sExport">Export CSV</button>
+      <button type="button" id="mExport">Copy all data (for merging)</button>
+      <button type="button" id="mImport">Merge in another copy</button>
+    </div>
+    <textarea id="sMerge" rows="4" spellcheck="false" placeholder="Paste the other copy's data here, then tap Merge in another copy" hidden></textarea>
+    <div class="hint">If Standard Notes ever makes a "conflicted copy" of this note, open the copy, tap <b>Copy all data</b>, then open this note and tap <b>Merge in another copy</b>. Entries are matched one by one, so nothing doubles up.</div>
+    <div class="btncol">
+      <button type="button" id="sRestore" hidden>Put the original spreadsheet back</button>
+    </div>
+    <input type="file" id="file" accept=".txt,.json,.csv,.tsv" hidden>
+    <div class="hint" id="sStatus"></div>
+    <div class="hint" id="sVersion"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden><span id="toastText"></span><button type="button" id="toastUndo">Undo</button></div>
+
+<div class="tour" id="tour" hidden>
+  <div class="tour-hole" id="tourHole"></div>
+  <div class="tour-tip" id="tourTip" role="dialog" aria-live="polite">
+    <div class="tour-text" id="tourText"></div>
+    <div class="tour-nav">
+      <span class="tour-step" id="tourStep"></span>
+      <button type="button" id="tourSkip">Skip</button>
+      <button type="button" id="tourBack">Back</button>
+      <button type="button" class="primary" id="tourNext">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- sn-api.js is a UMD bundle: give it a CommonJS slot so it exports the API object cleanly. -->
+<script>var module = { exports: {} }, exports = module.exports;</script>
+<script src="sn-api.js?v=1.6.0"></script>
+<script>window.snApi = module.exports; module = undefined; exports = undefined;</script>
+<script src="core.js?v=1.6.0"></script>
+<script src="app.js?v=1.6.0"></script>
+</body>
+</html>

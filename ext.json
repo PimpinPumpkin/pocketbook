@@ -1,0 +1,10 @@
+{
+  "identifier": "com.github.pimpinpumpkin.sn-spending",
+  "name": "Spending",
+  "description": "Monthly spending tracker: quick-add entries with charge codes, auto-dated, with per-code targets and totals.",
+  "content_type": "SN|Component",
+  "area": "editor-editor",
+  "version": "1.4.0",
+  "url": "https://pimpinpumpkin.github.io/sn-spending/index.html",
+  "latest_url": "https://pimpinpumpkin.github.io/sn-spending/ext.json"
+}

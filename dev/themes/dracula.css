@@ -1,0 +1,8 @@
+/* Dev stand-in for an SN theme: SN themes set these same variables. */
+:root {
+  --sn-stylekit-background-color: #282a36; --sn-stylekit-editor-background-color: #282a36;
+  --sn-stylekit-foreground-color: #f8f8f2; --sn-stylekit-editor-foreground-color: #f8f8f2;
+  --sn-stylekit-contrast-background-color: #343746; --sn-stylekit-border-color: #44475a;
+  --sn-stylekit-neutral-color: #8b93c4; --sn-stylekit-info-color: #bd93f9; --sn-stylekit-info-contrast-color: #282a36;
+  --sn-stylekit-success-color: #50fa7b; --sn-stylekit-danger-color: #ff5555; --sn-stylekit-warning-color: #ffb86c;
+}

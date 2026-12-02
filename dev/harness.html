@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Dev only: pretends to be Standard Notes so the editor's real save path can be tested.
+     ?fixture=kendo-sample.json loads that file as the note's starting text; ?theme=dracula|dark applies a stand-in theme. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0;font:12px monospace}iframe{width:100%;height:640px;border:0;border-bottom:2px solid #888}pre{margin:4px;white-space:pre-wrap}</style>
+<iframe id="f" src="../index.html"></iframe>
+<pre id="log"></pre>
+<script>
+  window.saves = []; window.note = null;
+  var f = document.getElementById("f"), log = document.getElementById("log");
+  var qs = new URLSearchParams(location.search), fx = qs.get("fixture"), theme = qs.get("theme");
+  var themeUrls = theme ? [location.origin + "/dev/themes/" + theme + ".css"] : [];
+  window.setTheme = function (name) { send({ action: "themes", data: { themes: name ? [location.origin + "/dev/themes/" + name + ".css"] : [] } }); };
+  var streamId = null;
+  function item(text) { return { uuid: "note-1", content_type: "Note", content: { title: "Spending", text: text, appData: { "org.standardnotes.sn": { locked: false } } } }; }
+  function send(msg) { f.contentWindow.postMessage(msg, "*"); }
+  window.pushText = function (text) {   // simulate a sync from another device
+    window.note = item(text);
+    send({ action: "reply", original: { messageId: streamId }, data: { item: window.note } });
+  };
+  window.addEventListener("message", function (e) {
+    var m = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
+    if (m.action === "stream-context-item") { streamId = m.messageId; send({ action: "reply", original: { messageId: streamId }, data: { item: window.note } }); }
+    if (m.action === "save-items") {
+      var it = m.data.items[0]; window.note.content.text = it.content.text;
+      window.saves.push({ text: it.content.text, preview: it.content.preview_plain });
+      log.textContent = "saves: " + saves.length + "\npreview: " + it.content.preview_plain + "\n" + it.content.text.slice(0, 300);
+      send({ action: "reply", original: { messageId: m.messageId }, data: {} });
+    }
+  });
+  f.addEventListener("load", function () {
+    (fx ? fetch(fx).then(function (r) { return r.text(); }) : Promise.resolve("")).then(function (t) {
+      window.note = item(t);
+      send({ action: "component-registered", sessionKey: "k", componentData: {}, data: { uuid: "c", environment: "web", platform: "mac-web", activeThemeUrls: themeUrls } });
+    });
+  });
+</script>
