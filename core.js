@@ -1,4 +1,4 @@
-/* Spending core: pure logic with no DOM, so it can be tested in Node and reused by any front end
+/* Pocketbook core: pure logic with no DOM, so it can be tested in Node and reused by any front end
  * (Standard Notes editor today; a standalone or installable app later).
  */
 (function (root) {

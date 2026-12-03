@@ -13,7 +13,7 @@
   var themeUrls = theme ? [location.origin + "/dev/themes/" + theme + ".css"] : [];
   window.setTheme = function (name) { send({ action: "themes", data: { themes: name ? [location.origin + "/dev/themes/" + name + ".css"] : [] } }); };
   var streamId = null;
-  function item(text) { return { uuid: "note-1", content_type: "Note", content: { title: "Spending", text: text, appData: { "org.standardnotes.sn": { locked: false } } } }; }
+  function item(text) { return { uuid: "note-1", content_type: "Note", content: { title: "Pocketbook", text: text, appData: { "org.standardnotes.sn": { locked: false } } } }; }
   function send(msg) { f.contentWindow.postMessage(msg, "*"); }
   window.pushText = function (text) {   // simulate a sync from another device
     window.note = item(text);

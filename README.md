@@ -1,4 +1,4 @@
-# Spending
+# <img src="icons/icon.svg" width="40" align="top" alt=""> Pocketbook
 
 A quick, phone-first monthly spending tracker. Free and open source (MIT).
 
@@ -63,7 +63,7 @@ A new note starts with generic codes (Groceries, Eating out, Gas, …) and a gen
 Your own setup lives in the note, and you can move it around as a **preset**: codes, colors, targets and
 autofill words (including descriptions you've typed before), with no amounts or dates.
 
-- ⚙ → **Export preset** copies it (and downloads `spending-preset.json` where the platform allows).
+- ⚙ → **Export preset** copies it (and downloads `pocketbook-preset.json` where the platform allows).
 - ⚙ → **Import preset**: paste one in, or use **Import a file**. Codes are replaced (any code still used by entries
   is kept), autofill words are merged.
 - ⚙ → **Autofill words**: one per line, `Netflix = M`.
@@ -83,7 +83,7 @@ Totals, amount math, merging, bills, the typo guard and search live in `core.js`
 
 ## Moving an existing spreadsheet note over
 1. Optional but recommended: duplicate the note first.
-2. Switch the note's editor to **Spending**. It detects the spreadsheet and shows what it found (entries and `… Target` values).
+2. Switch the note's editor to **Pocketbook**. It detects the spreadsheet and shows what it found (entries and `… Target` values).
    Nothing is written until you tap **Convert this note**.
 3. The original spreadsheet JSON is kept inside the note. ⚙ → **Put the original spreadsheet back** restores it, after which you switch the editor back.
 
@@ -98,15 +98,17 @@ typo guard still work) and everything you've typed before is kept for autofill.
 ## Install in Standard Notes
 Standard Notes → Preferences → **Install Custom Plugin**:
 ```
-https://pimpinpumpkin.github.io/sn-spending/ext.json
+https://pimpinpumpkin.github.io/pocketbook/ext.json
 ```
+Installed it back when it was called Spending (`…/sn-spending/ext.json`)? That address no longer works: remove that plugin
+and install from the address above. Your notes and their data are unaffected and should reopen in Pocketbook.
 If you host your own copy, use your own URL and change `url` / `latest_url` in `ext.json` to match.
 
 ## Run it on its own (self-host)
 It's plain static files with no build step. Any of these work:
 
 **GitHub Pages**: fork the repo, then Settings → Pages → Deploy from a branch → `main`, folder `/ (root)`.
-Your copy is at `https://<you>.github.io/sn-spending/`.
+Your copy is at `https://<you>.github.io/pocketbook/`.
 
 **Cloudflare Pages**: Workers & Pages → Create → Pages → connect the repo. Framework preset *None*, build command
 empty, output directory `/`. The `_headers` file keeps the service worker fresh. To keep the page itself private,

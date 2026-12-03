@@ -8,7 +8,7 @@ const edits = {
   "ext.json": (s) => s.replace(/"version": "[^"]+"/, `"version": "${v}"`),
   "app.js": (s) => s.replace(/var VERSION = "[^"]+"/, `var VERSION = "${v}"`),
   "index.html": (s) => s.replace(/\?v=\d+\.\d+\.\d+/g, `?v=${v}`),
-  "sw.js": (s) => s.replace(/var VERSION = "spending-[^"]+"/, `var VERSION = "spending-${v}"`).replace(/\?v=\d+\.\d+\.\d+/g, `?v=${v}`),
+  "sw.js": (s) => s.replace(/var VERSION = "[a-z]+-[^"]+"/, `var VERSION = "pocketbook-${v}"`).replace(/\?v=\d+\.\d+\.\d+/g, `?v=${v}`),
   "package.json": (s) => s.replace(/"version": "[^"]+"/, `"version": "${v}"`)
 };
 for (const [file, fn] of Object.entries(edits)) {

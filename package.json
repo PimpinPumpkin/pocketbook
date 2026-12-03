@@ -1,6 +1,6 @@
 {
-  "name": "sn-spending",
-  "version": "1.6.2",
+  "name": "pocketbook",
+  "version": "1.7.0",
   "private": true,
   "license": "MIT",
   "scripts": {

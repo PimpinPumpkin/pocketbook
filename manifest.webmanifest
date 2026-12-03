@@ -1,11 +1,11 @@
 {
-  "name": "Spending",
-  "short_name": "Spending",
+  "name": "Pocketbook",
+  "short_name": "Pocketbook",
   "description": "A quick, private monthly spending tracker. Your data stays on your device.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#18181b",
+  "background_color": "#17733f",
   "theme_color": "#18181b",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },

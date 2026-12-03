@@ -1,10 +1,12 @@
-/* Spending — a Standard Notes editor for monthly spending.
+/* Pocketbook — a monthly spending tracker (Standard Notes editor or standalone).
+ * Internal ids (APP, localStorage keys, the ext.json identifier) still say "spending" so existing notes,
+ * installs and browser data keep working after the rename.
  * The note's text is JSON: { app: "sn-spending", v: 1, totalTarget, codes: [...], entries: [...] }.
  * Amounts are positive for spending, negative for money coming in (refunds, growth income).
  */
 (function () {
   "use strict";
-  var VERSION = "1.6.2";
+  var VERSION = "1.7.0";
   var Core = window.SpendCore;
   var APP = "sn-spending";
 
@@ -362,7 +364,7 @@
     if (!pending) {
       if (locked) b.innerHTML = '<div class="card">This note is locked. Unlock it to add entries.</div>';
       else if (!data.introDone && !data.entries.length) {
-        b.innerHTML = '<div class="card welcome"><b>Welcome to Spending</b>' +
+        b.innerHTML = '<div class="card welcome"><b>Welcome to Pocketbook</b>' +
           '<div style="margin-top:4px">Amount, what it was, a category, Enter. That\u2019s it. Want a quick tour?</div>' +
           '<div class="btnrow"><button class="primary" id="introTour">Show me around</button><button id="introOk">Skip</button></div></div>';
         $("introOk").onclick = function () { data.introDone = true; save(); renderBanner(); };
@@ -384,7 +386,7 @@
       return;
     }
     if (pending.kind === "unknown") {
-      b.innerHTML = '<div class="card"><b>This note has text the Spending editor can’t read.</b><br>Nothing has been changed. Switch this note back to its old editor, or start a new note for Spending.</div>';
+      b.innerHTML = '<div class="card"><b>This note has text Pocketbook can’t read.</b><br>Nothing has been changed. Switch this note back to its old editor, or start a new note for Spending.</div>';
       return;
     }
     var r = pending.parsed, months = {};
@@ -640,7 +642,7 @@
       close("setSheet"); loadText(raw);
       status("Original restored. Switch this note's editor back to your spreadsheet editor.");
     });
-    $("sVersion").textContent = "Spending v" + VERSION + (standalone ? " \u00b7 standalone" : " \u00b7 Standard Notes");
+    $("sVersion").textContent = "Pocketbook v" + VERSION + (standalone ? " \u00b7 standalone" : " \u00b7 Standard Notes");
     var cur = monthOf(todayISO()), hasOld = data.entries.some(function (e) { return monthOf(e.date) < cur; });
     $("sFresh").textContent = "Start fresh for " + monthLabel(cur);
     $("sFresh").disabled = false;
@@ -699,7 +701,7 @@
     return { app: APP + "-preset", v: 1, totalTarget: data.totalTarget, codes: data.codes, suggestions: words };
   }
   function applyPreset(p) {
-    if (!p || p.app !== APP + "-preset" || !Array.isArray(p.codes)) return "That isn't a Spending preset.";
+    if (!p || p.app !== APP + "-preset" || !Array.isArray(p.codes)) return "That isn't a Pocketbook preset.";
     var used = {}; data.entries.forEach(function (e) { used[e.code] = 1; });
     var codes = p.codes.filter(function (c) { return c && c.code; }).map(function (c) {
       return { code: String(c.code).toUpperCase(), name: c.name || c.code, target: c.target == null || c.target === "" ? null : +c.target,
@@ -857,7 +859,7 @@
       $("sPreset").hidden = false; $("sPreset").value = text; $("sPreset").select();
       var done = function (ok) { status((ok ? "Preset copied. " : "Preset is in the box below; copy it from there. ") + "It has codes and autofill words, no amounts."); };
       try { navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); }); } catch (e) { done(false); }
-      try { download("spending-preset.json", text, "application/json"); } catch (e) {}
+      try { download("pocketbook-preset.json", text, "application/json"); } catch (e) {}
     };
     $("pImport").onclick = function () {
       var box = $("sPreset");
@@ -879,7 +881,7 @@
     };
     $("sExport").onclick = exportCSV;
     $("sBackup").onclick = function () {
-      download("spending-backup-" + todayISO() + ".json", JSON.stringify(data), "application/json");
+      download("pocketbook-backup-" + todayISO() + ".json", JSON.stringify(data), "application/json");
       try { localStorage.setItem("spending-last-backup", String(Date.now())); } catch (e) {}
       status("Backup downloaded. To restore, use Import a file."); if (standalone) openSettings();
     };
@@ -889,7 +891,7 @@
   function exportCSV() {
     var q = function (s) { s = String(s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     var csv = "Date,Amount,Description,Code\n" + data.entries.map(function (e) { return [e.date, e.amount, q(e.desc), q(e.code)].join(","); }).join("\n");
-    download("spending-" + todayISO() + ".csv", csv, "text/csv");
+    download("pocketbook-" + todayISO() + ".csv", csv, "text/csv");
     status("Exported " + data.entries.length + " entries.");
   }
   function importFile(ev) {

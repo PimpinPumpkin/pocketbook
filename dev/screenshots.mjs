@@ -22,7 +22,7 @@ const shots = [
   { name: "desktop-dark", w: 1280, h: 820, mobile: false, scheme: "dark", steps: [] },
 ];
 
-const profile = mkdtempSync(join(tmpdir(), "spending-shots-"));
+const profile = mkdtempSync(join(tmpdir(), "pocketbook-shots-"));
 const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
   "--hide-scrollbars", "--no-first-run", "about:blank"], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
