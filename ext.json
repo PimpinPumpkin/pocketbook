@@ -4,7 +4,8 @@
   "description": "Monthly spending tracker: quick-add entries with charge codes, auto-dated, with per-code targets and totals.",
   "content_type": "SN|Component",
   "area": "editor-editor",
-  "version": "1.7.0",
+  "note_type": "spreadsheet",
+  "version": "1.7.1",
   "url": "https://pimpinpumpkin.github.io/pocketbook/index.html",
   "latest_url": "https://pimpinpumpkin.github.io/pocketbook/ext.json"
 }
